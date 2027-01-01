@@ -1,0 +1,99 @@
+#include "character.hpp"
+#include "UE4SS_SDK/Script/Shinsen/ECharacterInputBuffer.hpp"
+#include "UE4SS_SDK/Script/Shinsen/ECharacterJobType.hpp"
+#include "UE4SS_SDK/Script/Shinsen/ShinsenCharacter.hpp"
+#include "core/context.hpp"
+#include "game/interface.hpp"
+#include "native/memory.hpp"
+#include "native/offsets.hpp"
+#include <cstdint>
+
+namespace game::character {
+  int hp(const WSDK::AShinsenCharacter *character) {
+    return character->Parameter.StatusNow.Hp;
+  }
+
+  int stamina(const WSDK::AShinsenCharacter *character) {
+    return character->Parameter.StatusNow.Stamina;
+  }
+
+  WSDK::ECharacterJobType current_job(WSDK::AShinsenCharacter *character) {
+    if (!character)
+      return WSDK::ECharacterJobType::NUM;
+
+    struct Params {
+      WSDK::ECharacterJobType ReturnValue;
+    };
+
+    static_assert(sizeof(Params) == 1);
+
+    Params params{WSDK::ECharacterJobType::NUM};
+
+    if (interface::invoke(character, STR("GetJobType"), params)) {
+      return params.ReturnValue;
+    }
+
+    return native::field<WSDK::ECharacterJobType>(
+        character, native::offsets::character_current_job);
+  }
+
+  bool can_dodge(const WSDK::AShinsenCharacter *) { return false; }
+
+  bool start_dodge(const WSDK::AShinsenCharacter *) { return false; }
+
+  bool is_local_player(const WSDK::AShinsenCharacter *character) {
+    return character && get_player() == character;
+  }
+
+  bool is_normal_attack(const WSDK::AShinsenCharacter *character) {
+    using WSDK::EMdCharJobBoardPanelSkillType;
+    if (!character)
+      return false;
+
+    const auto skill = character->BattleCurrentSkillType;
+    return skill == EMdCharJobBoardPanelSkillType::Attack;
+  }
+
+  bool in_attack_recovery(const WSDK::AShinsenCharacter *character) {
+    if (!character)
+      return false;
+
+    const auto playing = character->bBattleAttackPlaying;
+    const auto canceled = character->bBattleAttackCanceled;
+    return playing && !canceled;
+  }
+
+  uint8_t battle_input_mode(const WSDK::AShinsenCharacter *character) {
+    return native::field<uint8_t>(character,
+                                  native::offsets::battle_input_mode);
+  }
+
+  bool set_input_buffer(WSDK::AShinsenCharacter *character,
+                        WSDK::ECharacterInputBuffer input) {
+    struct Params {
+      WSDK::ECharacterInputBuffer InValue;
+    };
+
+    static_assert(sizeof(Params) == 1);
+
+    Params params{input};
+
+    return interface::invoke(character, STR("SetInputBuffer"), params);
+  }
+
+  bool try_buffer_input(WSDK::AShinsenCharacter *character,
+                        WSDK::ECharacterInputBuffer input) {
+    using Input = WSDK::ECharacterInputBuffer;
+
+    if (!character || !character->bInputBufferAccepting ||
+        character->InputBuffer != Input::None) {
+      return false;
+    }
+
+    if (!set_input_buffer(character, input))
+      return false;
+
+    return character->InputBuffer == input;
+  }
+
+} // namespace game::character
