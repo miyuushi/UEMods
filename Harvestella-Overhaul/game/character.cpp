@@ -7,6 +7,7 @@
 #include "game/interface.hpp"
 #include "native/memory.hpp"
 #include "native/offsets.hpp"
+#include "native/functions.hpp"
 #include <cstdint>
 
 namespace game::character {
@@ -38,15 +39,25 @@ namespace game::character {
         character, native::offsets::character_current_job);
   }
 
-  bool can_start_attack(const WSDK::AShinsenCharacter *character) {
-    return false;
+  bool can_start_attack(WSDK::AShinsenCharacter *character) {
+    return character && native::character::CanStartAttack &&
+           native::character::CanStartAttack(character, true, true);
   }
 
-  bool start_attack(const WSDK::AShinsenCharacter *character) { return false; }
+  bool start_attack(WSDK::AShinsenCharacter *character) {
+    return character && native::character::StartAttack &&
+           native::character::StartAttack(character);
+  }
 
-  bool can_dodge(const WSDK::AShinsenCharacter *) { return false; }
+  bool can_dodge(WSDK::AShinsenCharacter *character) {
+    return character && native::character::CanDodge &&
+           native::character::CanDodge(character, true);
+  }
 
-  bool start_dodge(const WSDK::AShinsenCharacter *) { return false; }
+  bool start_dodge(WSDK::AShinsenCharacter *character) {
+    return character && native::character::StartDodge &&
+           native::character::StartDodge(character);
+  }
 
   bool is_dodging(const WSDK::AShinsenCharacter *character) {
     if (!character)

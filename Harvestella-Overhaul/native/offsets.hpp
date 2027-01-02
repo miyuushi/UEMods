@@ -31,4 +31,8 @@ namespace native::offsets {
       0x2BF1350;
   inline constexpr std::uintptr_t get_active_montage_instance_rva = 0x2BF13B0;
   inline constexpr std::uintptr_t turn_to_target_rva = 0x11AD020;
+  inline constexpr std::uintptr_t can_dodge_rva = 0x1134EE0;
+  inline constexpr std::uintptr_t start_dodge_rva = 0x1136820;
+  inline constexpr std::uintptr_t can_start_attack_rva = 0x1134A80;
+  inline constexpr std::uintptr_t start_attack_rva = 0x1136800;
 } // namespace native::offsets

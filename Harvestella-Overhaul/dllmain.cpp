@@ -127,6 +127,18 @@ private:
     native::character::TurnToTarget =
         reinterpret_cast<native::character::TurnToTargetFn>(
             base + offsets::turn_to_target_rva);
+    native::character::CanDodge =
+        reinterpret_cast<native::character::CanDodgeFn>(base +
+                                                        offsets::can_dodge_rva);
+    native::character::StartDodge =
+        reinterpret_cast<native::character::StartDodgeFn>(
+            base + offsets::start_dodge_rva);
+    native::character::CanStartAttack =
+        reinterpret_cast<native::character::CanStartAttackFn>(
+            base + offsets::can_start_attack_rva);
+    native::character::StartAttack =
+        reinterpret_cast<native::character::StartAttackFn>(
+            base + offsets::start_attack_rva);
   }
 };
 

@@ -10,11 +10,11 @@ namespace game::character {
 
   WSDK::ECharacterJobType current_job(WSDK::AShinsenCharacter *character);
 
-  bool can_start_attack(const WSDK::AShinsenCharacter *character);
-  bool start_attack(const WSDK::AShinsenCharacter *character);
+  bool can_start_attack(WSDK::AShinsenCharacter *character);
+  bool start_attack(WSDK::AShinsenCharacter *character);
 
-  bool can_dodge(const WSDK::AShinsenCharacter *character);
-  bool start_dodge(const WSDK::AShinsenCharacter *character);
+  bool can_dodge(WSDK::AShinsenCharacter *character);
+  bool start_dodge(WSDK::AShinsenCharacter *character);
   bool is_dodging(const WSDK::AShinsenCharacter *character);
 
   bool is_local_player(const WSDK::AShinsenCharacter *character);

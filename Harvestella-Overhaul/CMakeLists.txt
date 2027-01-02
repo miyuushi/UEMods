@@ -11,7 +11,7 @@ add_library(${TARGET} SHARED
     combat/profiles.cpp
     combat/attack_recovery.cpp
     combat/skill_cancel.cpp
-    combat/dodge.cpp
+    combat/dodge.cpp combat/step_combo.cpp
     combat/backstep.cpp
     combat/counter.cpp
     combat/job_buffer.cpp
