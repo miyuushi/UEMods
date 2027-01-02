@@ -79,6 +79,12 @@ public:
             nullptr, nullptr,
             STR("/Script/"
                 "Shinsen.ShinsenAnimNotify_DisableRootMotionMovementDodge"));
+    animation_classes.attack_cancel_enabled =
+        UObjectGlobals::StaticFindObject<UClass *>(
+            nullptr, nullptr,
+            STR("/Script/Shinsen.ShinsenAnimNotify_AttackCancelEnabled"));
+    animation_classes.bullet = UObjectGlobals::StaticFindObject<UClass *>(
+        nullptr, nullptr, STR("/Script/Shinsen.ShinsenAnimNotify_Bullet"));
   }
 
 private:
