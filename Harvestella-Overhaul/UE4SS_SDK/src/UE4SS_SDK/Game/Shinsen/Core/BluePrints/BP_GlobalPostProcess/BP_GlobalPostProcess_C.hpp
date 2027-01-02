@@ -1,0 +1,111 @@
+#pragma once
+
+#include <bit>
+
+#include <UE4SS_SDK/Macros.hpp>
+#include <Unreal/CoreUObject/UObject/Class.hpp>
+#include <UE4SS_SDK/Script/Engine/Actor.hpp>
+#include <UE4SS_SDK/Script/Engine/PointerToUberGraphFrame.hpp>
+#include <UE4SS_SDK/Script/InputCore/Key.hpp>
+#include <UE4SS_SDK/Script/Shinsen/ButtonAndText.hpp>
+#include <UE4SS_SDK/Script/Shinsen/EElevatorMoveMode.hpp>
+#include <Unreal/Core/Containers/Array.hpp>
+#include <Unreal/FText.hpp>
+
+namespace WSDK
+{
+    class AShinsenCharacter;
+    class UPostProcessComponent;
+    class USceneComponent;
+
+    // Super Size: 0x220
+    // Size: 0x238 (unaligned: 0x238, alignment: 0x8)
+    class RC_UE4SS_SDK_API ABP_GlobalPostProcess_C : public WSDK::AActor
+    {
+    public:
+        // Properties.
+        FPointerToUberGraphFrame UberGraphFrame{}; // 0x220
+        UPostProcessComponent* PostProcess{}; // 0x228
+        USceneComponent* DefaultSceneRoot{}; // 0x230
+
+        // Functions.
+        void CanPlayerAction(AShinsenCharacter* Player, bool& bCanAction, float& Dist)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:CanPlayerAction", 16)
+            UE_COPY_PROPERTY_CUSTOM(Player, AShinsenCharacter*, 0x0)
+            UE_CALL_FUNCTION()
+            UE_COPY_OUT_PROPERTY_CUSTOM(bCanAction, bool, 0x8)
+            UE_COPY_OUT_PROPERTY_CUSTOM(Dist, float, 0xC)
+        }
+        void CanPlayerActionEx(AShinsenCharacter* Player, FKey Key, bool& bCanAction, float& Dist)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:CanPlayerActionEx", 40)
+            UE_COPY_PROPERTY_CUSTOM(Player, AShinsenCharacter*, 0x0)
+            UE_COPY_STRUCT_INNER_PROPERTY_CUSTOM(FName, Key.KeyName, 0x8, 0x0)
+            UE_CALL_FUNCTION()
+            UE_COPY_OUT_PROPERTY_CUSTOM(bCanAction, bool, 0x20)
+            UE_COPY_OUT_PROPERTY_CUSTOM(Dist, float, 0x24)
+        }
+        FText GetActionText()
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:GetActionText", 24)
+            UE_CALL_FUNCTION()
+            UE_RETURN_PROPERTY_CUSTOM(FText, 0x0)
+        }
+        bool GetActionTextEx(TArray<FButtonAndText>& ButtonAndTexts, FText& TargetName)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:GetActionTextEx", 41)
+            UE_CALL_FUNCTION()
+            UE_COPY_OUT_PROPERTY_CUSTOM(ButtonAndTexts, TArray<FButtonAndText>, 0x0)
+            UE_COPY_OUT_PROPERTY_CUSTOM(TargetName, FText, 0x10)
+            UE_RETURN_PROPERTY_CUSTOM(bool, 0x28)
+        }
+        void ExecuteAction(int32 Type)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:ExecuteAction", 4)
+            UE_COPY_PROPERTY_CUSTOM(Type, int32, 0x0)
+            UE_CALL_FUNCTION()
+        }
+        void InputActionFunction()
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:InputActionFunction", 0)
+            UE_CALL_FUNCTION()
+        }
+        void InputActionFunctionEx(FKey Key)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:InputActionFunctionEx", 24)
+            UE_COPY_STRUCT_INNER_PROPERTY_CUSTOM(FName, Key.KeyName, 0x0, 0x0)
+            UE_CALL_FUNCTION()
+        }
+        void SetElevatorMoveMode(EElevatorMoveMode Mode)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:SetElevatorMoveMode", 1)
+            UE_COPY_PROPERTY_CUSTOM(Mode, EElevatorMoveMode, 0x0)
+            UE_CALL_FUNCTION()
+        }
+        void UpdateState()
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:UpdateState", 0)
+            UE_CALL_FUNCTION()
+        }
+        void SetGamma(float Value)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:SetGamma", 4)
+            UE_COPY_PROPERTY_CUSTOM(Value, float, 0x0)
+            UE_CALL_FUNCTION()
+        }
+        void ReceiveBeginPlay()
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:ReceiveBeginPlay", 0)
+            UE_CALL_FUNCTION()
+        }
+        void ExecuteUbergraph_BP_GlobalPostProcess(int32 EntryPoint)
+        {
+            UE_BEGIN_SCRIPT_FUNCTION_BODY("/Game/Shinsen/Core/BluePrints/BP_GlobalPostProcess.BP_GlobalPostProcess_C:ExecuteUbergraph_BP_GlobalPostProcess", 4)
+            UE_COPY_PROPERTY_CUSTOM(EntryPoint, int32, 0x0)
+            UE_CALL_FUNCTION()
+        }
+    };
+
+
+}

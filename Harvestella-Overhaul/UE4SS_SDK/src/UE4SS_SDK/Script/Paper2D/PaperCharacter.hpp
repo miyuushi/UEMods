@@ -1,0 +1,25 @@
+#pragma once
+
+#include <bit>
+
+#include <UE4SS_SDK/Macros.hpp>
+#include <Unreal/CoreUObject/UObject/Class.hpp>
+#include <UE4SS_SDK/Script/Engine/Character.hpp>
+
+namespace WSDK
+{
+    class UPaperFlipbookComponent;
+
+    // Super Size: 0x4C0
+    // Size: 0x4C0 (unaligned: 0x4C0, alignment: 0x10)
+    class RC_UE4SS_SDK_API APaperCharacter : public WSDK::ACharacter
+    {
+    public:
+        // Properties.
+        UPaperFlipbookComponent* Sprite{}; // 0x4B8
+
+        // Functions.
+    };
+
+
+}

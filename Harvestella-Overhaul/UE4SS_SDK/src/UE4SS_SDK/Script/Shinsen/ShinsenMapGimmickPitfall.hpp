@@ -1,0 +1,24 @@
+#pragma once
+
+#include <bit>
+
+#include <UE4SS_SDK/Macros.hpp>
+#include <Unreal/CoreUObject/UObject/Class.hpp>
+#include <UE4SS_SDK/Script/Shinsen/ShinsenMapGimmick.hpp>
+#include <Unreal/FString.hpp>
+
+namespace WSDK
+{
+    // Super Size: 0x268
+    // Size: 0x278 (unaligned: 0x278, alignment: 0x8)
+    class RC_UE4SS_SDK_API AShinsenMapGimmickPitfall : public WSDK::AShinsenMapGimmick
+    {
+    public:
+        // Properties.
+        FString FallFlagName{}; // 0x268
+
+        // Functions.
+    };
+
+
+}

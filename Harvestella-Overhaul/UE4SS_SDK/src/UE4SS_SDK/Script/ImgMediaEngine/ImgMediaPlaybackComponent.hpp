@@ -1,0 +1,25 @@
+#pragma once
+
+#include <bit>
+
+#include <UE4SS_SDK/Macros.hpp>
+#include <Unreal/CoreUObject/UObject/Class.hpp>
+#include <UE4SS_SDK/Script/Engine/ActorComponent.hpp>
+
+namespace WSDK
+{
+    // Super Size: 0xB0
+    // Size: 0xD8 (unaligned: 0xD8, alignment: 0x8)
+    class RC_UE4SS_SDK_API UImgMediaPlaybackComponent : public WSDK::UActorComponent
+    {
+    public:
+        // Properties.
+        float Width{}; // 0xB0
+        float LODBias{}; // 0xB4
+        uint8 padding_1[0x20]{}; // 0xB8
+
+        // Functions.
+    };
+
+
+}

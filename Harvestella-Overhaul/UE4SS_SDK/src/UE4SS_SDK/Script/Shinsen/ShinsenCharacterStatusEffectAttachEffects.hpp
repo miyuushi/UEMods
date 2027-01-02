@@ -1,0 +1,37 @@
+#pragma once
+
+#include <bit>
+
+#include <UE4SS_SDK/Macros.hpp>
+#include <Unreal/CoreUObject/UObject/Class.hpp>
+#include <UE4SS_SDK/Script/Shinsen/ShinsenCharacterStatusEffectAttachEffect.hpp>
+#include <Unreal/Core/Containers/Array.hpp>
+
+namespace WSDK
+{
+    // Super Size: 0x0
+    // Size: 0x28 (unaligned: 0x28, alignment: 0x8)
+    struct RC_UE4SS_SDK_API FShinsenCharacterStatusEffectAttachEffects
+    {
+    public:
+        static constexpr size_t StaticSize()
+        {
+            return 0x28;
+        }
+
+        FShinsenCharacterStatusEffectAttachEffects& operator=(const FShinsenCharacterStatusEffectAttachEffects& Other)
+        {
+            if (this == &Other) { return *this; }
+            memcpy(this, &Other, StaticSize());
+            return *this;
+        }
+
+        // Properties.
+        TArray<FShinsenCharacterStatusEffectAttachEffect> AttachEffects{}; // 0x0
+        uint8 padding_1[0x18]{}; // 0x10
+
+        // Functions.
+    };
+
+
+}
