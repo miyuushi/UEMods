@@ -1,5 +1,6 @@
 #pragma once
 
+#include "CoreUObject/UObject/Class.hpp"
 #include "UE4SS_SDK/Script/Engine/AnimNotify.hpp"
 #include "UE4SS_SDK/Script/Shinsen/ShinsenCharacter.hpp"
 #include <UE4SS_SDK/Script/Engine/AnimInstance.hpp>
@@ -16,6 +17,8 @@ namespace game::animation {
     RC::Unreal::UClass *attack_collision{};
     RC::Unreal::UClass *attack_turn_to_target{};
     RC::Unreal::UClass *disable_dodge_motion{};
+    RC::Unreal::UClass *attack_cancel_enabled{};
+    RC::Unreal::UClass *bullet{};
   };
 
   const AnimationClasses &classes() noexcept;
@@ -35,6 +38,9 @@ namespace game::animation {
   WSDK::FAnimMontageInstance *
   current_attack_instance(WSDK::AShinsenCharacter *character,
                           WSDK::UAnimMontage *montage);
+
+  WSDK::FAnimMontageInstance *
+  most_recent_combat_montage(WSDK::AShinsenCharacter *character);
 
   template <typename T>
   T *event_state(const WSDK::FAnimNotifyEvent &event,
