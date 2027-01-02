@@ -1,6 +1,7 @@
 #include "character.hpp"
 #include "UE4SS_SDK/Script/Shinsen/ECharacterInputBuffer.hpp"
 #include "UE4SS_SDK/Script/Shinsen/ECharacterJobType.hpp"
+#include "UE4SS_SDK/Script/Shinsen/ECharacterRootMotion.hpp"
 #include "UE4SS_SDK/Script/Shinsen/ShinsenCharacter.hpp"
 #include "core/context.hpp"
 #include "game/interface.hpp"
@@ -37,9 +38,19 @@ namespace game::character {
         character, native::offsets::character_current_job);
   }
 
+  bool can_start_attack(const WSDK::AShinsenCharacter *character) {
+    return false;
+  }
+
+  bool start_attack(const WSDK::AShinsenCharacter *character) { return false; }
+
   bool can_dodge(const WSDK::AShinsenCharacter *) { return false; }
 
   bool start_dodge(const WSDK::AShinsenCharacter *) { return false; }
+
+  bool is_dodging(const WSDK::AShinsenCharacter *character) {
+    return native::field<uint8_t>(character, native::offsets::is_dodging) == 1;
+  }
 
   bool is_local_player(const WSDK::AShinsenCharacter *character) {
     return character && get_player() == character;
@@ -94,6 +105,24 @@ namespace game::character {
       return false;
 
     return character->InputBuffer == input;
+  }
+
+  bool step_motion_active(WSDK::AShinsenCharacter *character) {
+    return native::field<uint8_t>(character, native::offsets::step_motion_active) & 0x3;
+  }
+
+  bool release_step_motion(WSDK::AShinsenCharacter *character) {
+    struct Params {
+      bool Enable;
+      WSDK::ECharacterRootMotion InRootMotion;
+    };
+
+    static_assert(sizeof(Params) == 2);
+
+    Params params{false, WSDK::ECharacterRootMotion::Dodge};
+
+    return interface::invoke(character, STR("SetRootMotionMovementEnable"),
+                             params);
   }
 
 } // namespace game::character
