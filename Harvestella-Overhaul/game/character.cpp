@@ -49,6 +49,9 @@ namespace game::character {
   bool start_dodge(const WSDK::AShinsenCharacter *) { return false; }
 
   bool is_dodging(const WSDK::AShinsenCharacter *character) {
+    if (!character)
+      return false;
+
     return native::field<uint8_t>(character, native::offsets::is_dodging) == 1;
   }
 
@@ -81,6 +84,9 @@ namespace game::character {
 
   bool set_input_buffer(WSDK::AShinsenCharacter *character,
                         WSDK::ECharacterInputBuffer input) {
+    if (!character)
+      return false;
+
     struct Params {
       WSDK::ECharacterInputBuffer InValue;
     };
@@ -108,10 +114,21 @@ namespace game::character {
   }
 
   bool step_motion_active(WSDK::AShinsenCharacter *character) {
-    return native::field<uint8_t>(character, native::offsets::step_motion_active) & 0x3;
+    if (!character)
+      return false;
+
+    constexpr auto dodge_bit =
+        1u << static_cast<unsigned>(WSDK::ECharacterRootMotion::Dodge);
+    const auto flags =
+        native::field<uint32_t>(character, native::offsets::root_motion_flags);
+
+    return (flags & dodge_bit) != 0;
   }
 
   bool release_step_motion(WSDK::AShinsenCharacter *character) {
+    if (!character)
+      return false;
+
     struct Params {
       bool Enable;
       WSDK::ECharacterRootMotion InRootMotion;

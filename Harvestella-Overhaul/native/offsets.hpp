@@ -12,7 +12,7 @@ namespace native::offsets {
   inline constexpr std::size_t pawn_controller = 0x258;
 
   inline constexpr std::size_t is_dodging = 0x1070;
-  inline constexpr std::size_t step_motion_active = 0x107C;
+  inline constexpr std::size_t root_motion_flags = 0x107C;
   inline constexpr std::size_t battle_input_mode = 0x1768;
   inline constexpr std::size_t character_current_job = 0x1850;
   inline constexpr std::size_t character_battle_interface = 0x4B8;
